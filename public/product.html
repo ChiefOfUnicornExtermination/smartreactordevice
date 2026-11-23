@@ -9,58 +9,72 @@
 </head>
 <body class="store-page">
   <script src="/scripts/site-header.js"></script>
-  <main class="store-section product-detail" id="product-detail"><p class="store-status" data-i18n="shop_product_loading">Loading product...</p></main>
+  <main class="store-section product-detail">
+    <form id="shipping-country-form" class="country-control">
+      <label for="shipping-country" data-i18n="store_country">Shipping country (ISO code)</label>
+      <input id="shipping-country" maxlength="2" pattern="[A-Za-z]{2}" required autocomplete="country">
+      <button type="submit" data-i18n="store_apply">Apply</button>
+    </form>
+    <div id="product-detail"><p class="store-status" data-i18n="shop_product_loading">Loading product...</p></div>
+  </main>
+  <script src="/scripts/storefront.js"></script>
   <script>
-    const API_URL = ['localhost', '127.0.0.1'].includes(window.location.hostname)
-      ? 'http://localhost:8081'
-      : 'https://api.unicornextermination.info';
     const productId = new URLSearchParams(location.search).get('id');
-    const token = localStorage.getItem('auth_token');
     let loadedProduct = null;
-    const esc = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    let requestId = 0;
+    const esc = storefront.escapeHtml;
     const ui = (key) => window.i18n ? window.i18n.t(key) : key;
-    function updateCartCount() {
-      const cart = JSON.parse(localStorage.getItem('shopping_cart') || '[]');
-      document.getElementById('cart-count').textContent = cart.reduce((total, item) => total + item.quantity, 0);
-    }
     async function loadProduct() {
+      const currentRequest = ++requestId;
+      loadedProduct = null;
+      document.getElementById('product-detail').innerHTML = `<p class="store-status">${ui('shop_product_loading')}</p>`;
       try {
-        const fetchOptions = token ? { headers: { Authorization: 'Bearer ' + token } } : {};
-        const response = await fetch(`${API_URL}/store/products/${encodeURIComponent(productId)}`, fetchOptions);
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || ui('err_load_product'));
-        const product = data.product;
+        const product = await storefront.fetchProducts(productId);
+        if (currentRequest !== requestId) return;
         loadedProduct = product;
-        document.title = `${product.name} — Smart Device`;
+        const name = product.name || ui('store_product_unavailable');
+        const images = Array.isArray(product.images) ? product.images.filter(image => image.image_url) : [];
+        document.title = `${name} — Smart Device`;
         document.getElementById('product-detail').innerHTML = `
           <a href="/shop.html" class="back-link">← ${ui('shop_back')}</a>
           <div class="product-detail-grid">
-            <img src="${esc(product.image_url || '/images/websiteimage.png')}" alt="${esc(product.name)}" class="detail-image">
+            <div>
+              <img src="${esc(storefront.image(product))}" alt="${esc(name)}" class="detail-image" id="detail-image">
+              ${!product.image_url && !images.length ? `<p class="store-status">${ui('store_image_unavailable')}</p>` : ''}
+              ${images.length > 1 ? `<div class="product-thumbnails">${images.map((image, index) => `<button type="button" aria-label="${esc(ui('store_product_image'))} ${index + 1}" aria-pressed="${index === 0}" onclick="selectImage(${index})"><img src="${esc(image.image_url)}" alt=""></button>`).join('')}</div>` : ''}
+            </div>
             <div class="detail-copy">
               <p class="eyebrow">SMART DEVICE</p>
-              <h1>${esc(product.name)}</h1>
-              <p class="detail-price" data-price="${Number(product.price)}">${window.currency ? window.currency.formatPrice(Number(product.price)) : '$' + Number(product.price).toFixed(2)}</p>
-              <p class="detail-description">${esc(product.description || '')}</p>
+              <h1>${esc(name)}</h1>
+              <p class="detail-price">${esc(storefront.price(product))}</p>
+              <p class="detail-description">${esc(product.description || ui('store_description_unavailable'))}</p>
               <p class="stock-message">${product.stock_quantity > 0 ? ui('shop_in_stock') : ui('shop_unavailable')}</p>
               <div class="quantity-control"><label for="quantity">${ui('shop_quantity')}</label><input id="quantity" type="number" min="1" max="${Math.max(1, product.stock_quantity || 1)}" value="1"></div>
-              <button class="store-button dark" ${product.stock_quantity <= 0 ? 'disabled' : ''} onclick="addToCart()">${ui('shop_add_to_cart')}</button>
+              <button class="store-button dark" ${!(product.stock_quantity > 0) || !product.name || !storefront.hasPrice(product) ? 'disabled' : ''} onclick="addToCart()">${ui('shop_add_to_cart')}</button>
             </div>
           </div>`;
-      } catch (error) { document.getElementById('product-detail').innerHTML = `<p class="store-status error">${esc(error.message)}</p>`; }
+      } catch (error) {
+        if (currentRequest === requestId) document.getElementById('product-detail').innerHTML = `<p class="store-status error">${esc(error.message)}</p>`;
+      }
+    }
+    function selectImage(index) {
+      const images = loadedProduct.images.filter(image => image.image_url);
+      document.getElementById('detail-image').src = images[index].image_url;
+      document.querySelectorAll('.product-thumbnails button').forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     }
     function addToCart() {
       const product = loadedProduct;
-      if (!product) return;
+      if (!product || !product.name || !storefront.hasPrice(product) || !(product.stock_quantity > 0)) return;
       const quantity = Number(document.getElementById('quantity').value);
-      const cart = JSON.parse(localStorage.getItem('shopping_cart') || '[]');
-      const existing = cart.find(item => String(item.product_id) === String(product.id));
-      if (existing) existing.quantity += quantity;
-      else cart.push({ product_id: product.id, name: product.name, price: Number(product.price), image_url: product.image_url || '/images/websiteimage.png', quantity });
-      localStorage.setItem('shopping_cart', JSON.stringify(cart)); updateCartCount(); location.href = '/cart.html';
+      if (!Number.isInteger(quantity) || quantity < 1 || quantity > product.stock_quantity) {
+        document.getElementById('quantity').reportValidity();
+        return;
+      }
+      storefront.addToCart(product, quantity);
     }
-    window.__i18nOnLanguageChange = function() { updateCartCount(); loadProduct(); };
-    window.__currencyOnChange = function() { loadProduct(); };
-    updateCartCount(); loadProduct();
+    window.__i18nOnLanguageChange = function() { storefront.updateCartCount(); loadProduct(); };
+    storefront.initCountry(loadProduct);
+    storefront.updateCartCount();
   </script>
   <script src="/scripts/theme.js"></script>
   <script src="/scripts/currency.js"></script>

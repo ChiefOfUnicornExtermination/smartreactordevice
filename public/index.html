@@ -5,9 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="stylesheet" href="/styles/style.css">
-  <title data-i18n="page_title_signin">Sign In — Smart Device</title>
+  <title data-i18n="page_title_signin">Sign In — The Chief's Control Room</title>
   <style>
-    body.store-page { background: #f7f6f2; }
     .auth-container { max-width: 500px; margin: 80px auto; padding: 0 6vw; }
     .auth-container h1 { font-family: Georgia, "Times New Roman", serif; font-size: 42px; font-weight: 400; margin-bottom: 8px; }
     .auth-container p { color: #596164; line-height: 1.7; margin-bottom: 30px; }
@@ -22,6 +21,7 @@
     .auth-form-group input { width: 100%; padding: 12px; border: 1px solid #aeb4b3; background: #fff; font: inherit; }
     .auth-button { width: 100%; padding: 13px; border: none; background: #17202a; color: #fff; font-size: 14px; cursor: pointer; font-weight: 600; }
     .auth-button:hover { background: #0d1117; }
+    .auth-button.secondary { margin-top: 10px; background: #596164; }
     .auth-alert { padding: 12px; border-radius: 4px; font-size: 13px; margin-top: 14px; display: none; }
     .auth-alert.show { display: block; }
     .auth-alert.error { background: #fce4ec; color: #c2185b; }
@@ -32,8 +32,8 @@
   <script src="/scripts/site-header.js"></script>
 
   <main class="auth-container">
-    <h1 data-i18n="title">Smart Device</h1>
-    <p data-i18n="subtitle">Control your light waver</p>
+    <h1 data-i18n="title">The Chief's Control Room</h1>
+    <p data-i18n="subtitle">Bring your audience's reactions into the room with smart devices for live streams.</p>
 
     <div class="auth-box">
       <div class="auth-tabs">
@@ -73,7 +73,7 @@
             <input type="password" id="signup-confirm" required autocomplete="new-password">
           </div>
           <button type="submit" class="auth-button" data-i18n="create_account_btn">Create Account</button>
-          <button type="button" class="auth-button" onclick="resendVerification()" style="margin-top:10px;background:#596164;" data-i18n="resend_confirmation">Resend confirmation email</button>
+          <button type="button" class="auth-button secondary" onclick="resendVerification()" data-i18n="resend_confirmation">Resend confirmation email</button>
           <div id="signup-error" class="auth-alert error"></div>
           <div id="signup-success" class="auth-alert success"></div>
         </form>

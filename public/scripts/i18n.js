@@ -15,7 +15,7 @@
       welcome_text: 'Welcome!',
       shop_cart: 'Cart',
 
-      page_title_signin: 'Sign In — Smart Device',
+      page_title_signin: 'Sign In — The Chief\'s Control Room',
       page_title_shop: 'Shop — Smart Device',
       page_title_product: 'Product — Smart Device',
       page_title_cart: 'Cart — Smart Device',
@@ -25,8 +25,8 @@
       page_title_contact: 'Contact — Smart Device',
       page_title_devices: 'My Devices — Smart Device',
 
-      title: '🌈 Smart Device',
-      subtitle: 'Control your light waver',
+      title: 'The Chief\'s Control Room',
+      subtitle: 'Bring your audience\'s reactions into the room with smart devices for live streams.',
       sign_in_btn: 'Sign In',
       signup_tab: 'Sign Up',
       login_email_label: 'Email',
@@ -134,7 +134,7 @@
       contact_info_title: 'Contact Information',
       contact_phone: 'Phone',
       contact_hours: 'Business Hours',
-      contact_hours_weekdays: 'Monday – Friday: 9 AM – 6 PM PST',
+      contact_hours_weekdays: 'Monday – Friday: 9 AM – 6 PM MST',
       contact_hours_weekend: 'Saturday – Sunday: Closed',
       contact_address: 'Address',
       err_fill_all: 'Please fill in all fields.',
@@ -217,7 +217,7 @@
       welcome_text: 'ようこそ！',
       shop_cart: 'カート',
 
-      page_title_signin: 'サインイン — Smart Device',
+      page_title_signin: 'サインイン — 主任の司令室',
       page_title_shop: 'ショップ — Smart Device',
       page_title_product: '商品 — Smart Device',
       page_title_cart: 'カート — Smart Device',
@@ -227,8 +227,8 @@
       page_title_contact: 'お問い合わせ — Smart Device',
       page_title_devices: 'マイデバイス — Smart Device',
 
-      title: 'Smart Device',
-      subtitle: '配信用スマートガジェットの管理',
+      title: 'ユニコーン駆除機材置き場',
+      subtitle: '配信のためのスマートデバイスで、視聴者のリアクションをあなたのそばに。',
       sign_in_btn: 'サインイン',
       signup_tab: '新規登録',
       login_email_label: 'メールアドレス',
@@ -309,7 +309,7 @@
       success_continue: '買い物を続ける',
 
       about_title: 'ユニコーン駆除機材について',
-      about_hero_text: '私たちの機材は、ライブ配信の瞬間をより盛り上げ、視聴者と配信者のつながりを深めるために作られています。',
+      about_hero_text: 'ユニコーン駆除課では、ライブ配信の瞬間をより盛り上げ、視聴者と配信者のつながりを深めるため何ができるかを考えた結果、ライブ配信リアクションリアクターデバイスという製品を作り出すことになりました。',
       about_mission_title: 'リアクションで動くスマートなライブ配信ガジェット',
       about_mission_p1: 'チャンネルとデバイスの動作条件をあらかじめ設定しておくと、視聴者のリアクションがその条件を満たしたときにスマートガジェットが作動し、デバイスが動き出します。',
       about_mission_p2: 'この機能は、Taucho® ウェブサービスによって実現されています。',
@@ -336,7 +336,7 @@
       contact_info_title: '連絡先情報',
       contact_phone: '電話番号',
       contact_hours: '営業時間',
-      contact_hours_weekdays: '月曜〜金曜：午前9時〜午後6時（PST）',
+      contact_hours_weekdays: '月曜〜金曜：午前9時〜午後6時（MST）',
       contact_hours_weekend: '土曜・日曜：休業',
       contact_address: '所在地',
       err_fill_all: 'すべての項目を入力してください。',
@@ -419,7 +419,7 @@
       welcome_text: '¡Bienvenido!',
       shop_cart: 'Carrito',
 
-      page_title_signin: 'Iniciar sesión — Smart Device',
+      page_title_signin: 'Iniciar sesión — La sala de control del jefe',
       page_title_shop: 'Tienda — Smart Device',
       page_title_product: 'Producto — Smart Device',
       page_title_cart: 'Carrito — Smart Device',
@@ -429,8 +429,8 @@
       page_title_contact: 'Contacto — Smart Device',
       page_title_devices: 'Mis dispositivos — Smart Device',
 
-      title: 'Smart Device',
-      subtitle: 'Controla tu light waver',
+      title: 'La sala de control del jefe',
+      subtitle: 'Lleva las reacciones de tu audiencia a tu habitación con dispositivos inteligentes para tus directos.',
       sign_in_btn: 'Iniciar sesión',
       signup_tab: 'Registrarse',
       login_email_label: 'Correo electrónico',
@@ -538,7 +538,7 @@
       contact_info_title: 'Información de contacto',
       contact_phone: 'Teléfono',
       contact_hours: 'Horario de atención',
-      contact_hours_weekdays: 'Lunes a viernes: de 9:00 a 18:00 (PST)',
+      contact_hours_weekdays: 'Lunes a viernes: de 9:00 a 18:00 (MST)',
       contact_hours_weekend: 'Sábado y domingo: cerrado',
       contact_address: 'Dirección',
       err_fill_all: 'Por favor, rellena todos los campos.',
@@ -621,7 +621,7 @@
       welcome_text: 'Bienvenue !',
       shop_cart: 'Panier',
 
-      page_title_signin: 'Connexion — Smart Device',
+      page_title_signin: 'Connexion — La salle de contrôle du chef',
       page_title_shop: 'Boutique — Smart Device',
       page_title_product: 'Produit — Smart Device',
       page_title_cart: 'Panier — Smart Device',
@@ -631,8 +631,8 @@
       page_title_contact: 'Contact — Smart Device',
       page_title_devices: 'Mes appareils — Smart Device',
 
-      title: 'Smart Device',
-      subtitle: 'Contrôlez votre light waver',
+      title: 'La salle de contrôle du chef',
+      subtitle: 'Invitez les réactions de votre public dans votre pièce grâce à des appareils connectés pour vos lives.',
       sign_in_btn: 'Se connecter',
       signup_tab: 'Inscription',
       login_email_label: 'E-mail',
@@ -740,7 +740,7 @@
       contact_info_title: 'Coordonnées',
       contact_phone: 'Téléphone',
       contact_hours: 'Horaires d\'ouverture',
-      contact_hours_weekdays: 'Du lundi au vendredi : 9 h – 18 h (PST)',
+      contact_hours_weekdays: 'Du lundi au vendredi : 9 h – 18 h (MST)',
       contact_hours_weekend: 'Samedi et dimanche : fermé',
       contact_address: 'Adresse',
       err_fill_all: 'Veuillez remplir tous les champs.',
@@ -823,7 +823,7 @@
       welcome_text: 'Willkommen!',
       shop_cart: 'Warenkorb',
 
-      page_title_signin: 'Anmelden — Smart Device',
+      page_title_signin: 'Anmelden — Die Schaltzentrale des Chefs',
       page_title_shop: 'Shop — Smart Device',
       page_title_product: 'Produkt — Smart Device',
       page_title_cart: 'Warenkorb — Smart Device',
@@ -833,8 +833,8 @@
       page_title_contact: 'Kontakt — Smart Device',
       page_title_devices: 'Meine Geräte — Smart Device',
 
-      title: 'Smart Device',
-      subtitle: 'Steuere deinen Light Waver',
+      title: 'Die Schaltzentrale des Chefs',
+      subtitle: 'Bring die Reaktionen deines Publikums mit smarten Geräten für Livestreams direkt in deinen Raum.',
       sign_in_btn: 'Anmelden',
       signup_tab: 'Registrieren',
       login_email_label: 'E-Mail',
@@ -942,7 +942,7 @@
       contact_info_title: 'Kontaktinformationen',
       contact_phone: 'Telefon',
       contact_hours: 'Geschäftszeiten',
-      contact_hours_weekdays: 'Montag – Freitag: 9:00 – 18:00 Uhr (PST)',
+      contact_hours_weekdays: 'Montag – Freitag: 9:00 – 18:00 Uhr (MST)',
       contact_hours_weekend: 'Samstag – Sonntag: geschlossen',
       contact_address: 'Adresse',
       err_fill_all: 'Bitte fülle alle Felder aus.',
@@ -1025,7 +1025,7 @@
       welcome_text: '歡迎！',
       shop_cart: '購物車',
 
-      page_title_signin: '登入 — Smart Device',
+      page_title_signin: '登入 — 主任的指揮室',
       page_title_shop: '商店 — Smart Device',
       page_title_product: '商品 — Smart Device',
       page_title_cart: '購物車 — Smart Device',
@@ -1035,8 +1035,8 @@
       page_title_contact: '聯絡我們 — Smart Device',
       page_title_devices: '我的裝置 — Smart Device',
 
-      title: 'Smart Device',
-      subtitle: '控制您的光波器',
+      title: '主任的指揮室',
+      subtitle: '透過直播專用的智慧裝置，讓觀眾的反應來到你身邊。',
       sign_in_btn: '登入',
       signup_tab: '註冊',
       login_email_label: '電子郵件',
@@ -1144,7 +1144,7 @@
       contact_info_title: '聯絡資訊',
       contact_phone: '電話',
       contact_hours: '營業時間',
-      contact_hours_weekdays: '週一至週五：上午 9 點至下午 6 點（PST）',
+      contact_hours_weekdays: '週一至週五：上午 9 點至下午 6 點（MST）',
       contact_hours_weekend: '週六、週日：休息',
       contact_address: '地址',
       err_fill_all: '請填寫所有欄位。',
@@ -1227,7 +1227,7 @@
       welcome_text: '환영합니다!',
       shop_cart: '장바구니',
 
-      page_title_signin: '로그인 — Smart Device',
+      page_title_signin: '로그인 — 주임의 지휘실',
       page_title_shop: '쇼핑 — Smart Device',
       page_title_product: '상품 — Smart Device',
       page_title_cart: '장바구니 — Smart Device',
@@ -1237,8 +1237,8 @@
       page_title_contact: '문의 — Smart Device',
       page_title_devices: '내 기기 — Smart Device',
 
-      title: 'Smart Device',
-      subtitle: '라이트 웨이버를 제어하세요',
+      title: '주임의 지휘실',
+      subtitle: '라이브 스트리밍을 위한 스마트 기기로 시청자의 반응을 바로 곁에서 느껴보세요.',
       sign_in_btn: '로그인',
       signup_tab: '회원가입',
       login_email_label: '이메일',
@@ -1346,7 +1346,7 @@
       contact_info_title: '연락처 정보',
       contact_phone: '전화',
       contact_hours: '운영 시간',
-      contact_hours_weekdays: '월요일 – 금요일: 오전 9시 – 오후 6시 (PST)',
+      contact_hours_weekdays: '월요일 – 금요일: 오전 9시 – 오후 6시 (MST)',
       contact_hours_weekend: '토요일 – 일요일: 휴무',
       contact_address: '주소',
       err_fill_all: '모든 항목을 입력해 주세요.',
@@ -1415,6 +1415,33 @@
       status_registered: '✅ 기기를 등록했습니다: {id}'
     }
   };
+
+  const storeTranslations = {
+    en: ['Shipping country (ISO code)', 'Apply', 'Enter a two-letter country code.', 'Price unavailable', 'Product unavailable', 'Checkout is currently unavailable.', 'Product image', 'Subtotal unavailable'],
+    ja: ['配送先の国（ISOコード）', '適用', '2文字の国コードを入力してください。', '価格は利用できません', '商品は利用できません', '現在チェックアウトは利用できません。', '商品画像', '小計は利用できません'],
+    es: ['País de envío (código ISO)', 'Aplicar', 'Introduce un código de país de dos letras.', 'Precio no disponible', 'Producto no disponible', 'El pago no está disponible actualmente.', 'Imagen del producto', 'Subtotal no disponible'],
+    fr: ['Pays de livraison (code ISO)', 'Appliquer', 'Saisissez un code pays à deux lettres.', 'Prix indisponible', 'Produit indisponible', 'Le paiement est actuellement indisponible.', 'Image du produit', 'Sous-total indisponible'],
+    de: ['Lieferland (ISO-Code)', 'Anwenden', 'Geben Sie einen zweistelligen Ländercode ein.', 'Preis nicht verfügbar', 'Produkt nicht verfügbar', 'Der Checkout ist derzeit nicht verfügbar.', 'Produktbild', 'Zwischensumme nicht verfügbar'],
+    'zh-TW': ['配送國家（ISO 代碼）', '套用', '請輸入兩位國家代碼。', '價格無法取得', '商品無法取得', '目前無法結帳。', '商品圖片', '小計無法取得'],
+    ko: ['배송 국가 (ISO 코드)', '적용', '두 글자의 국가 코드를 입력하세요.', '가격 정보 없음', '상품 정보 없음', '현재 결제할 수 없습니다.', '상품 이미지', '소계 정보 없음']
+  };
+  const storeKeys = ['store_country', 'store_apply', 'store_country_invalid', 'store_price_unavailable', 'store_product_unavailable', 'store_checkout_unavailable', 'store_product_image', 'store_subtotal_unavailable'];
+  Object.keys(storeTranslations).forEach(locale => {
+    storeKeys.forEach((key, index) => { translations[locale][key] = storeTranslations[locale][index]; });
+  });
+  const additionalStoreTranslations = {
+    en: ['Description unavailable', 'Image unavailable', 'Price sorting is unavailable for mixed currencies.', 'Retry'],
+    ja: ['説明は利用できません', '画像は利用できません', '通貨が混在しているため価格順に並べ替えできません。', '再試行'],
+    es: ['Descripción no disponible', 'Imagen no disponible', 'No se puede ordenar por precio con distintas monedas.', 'Reintentar'],
+    fr: ['Description indisponible', 'Image indisponible', 'Le tri par prix est indisponible pour plusieurs devises.', 'Réessayer'],
+    de: ['Beschreibung nicht verfügbar', 'Bild nicht verfügbar', 'Bei unterschiedlichen Währungen ist die Preissortierung nicht verfügbar.', 'Erneut versuchen'],
+    'zh-TW': ['說明無法取得', '圖片無法取得', '不同貨幣的商品無法依價格排序。', '重試'],
+    ko: ['설명 정보 없음', '이미지 없음', '통화가 혼합되어 가격순 정렬을 사용할 수 없습니다.', '다시 시도']
+  };
+  const additionalStoreKeys = ['store_description_unavailable', 'store_image_unavailable', 'store_mixed_currencies', 'store_retry'];
+  Object.keys(additionalStoreTranslations).forEach(locale => {
+    additionalStoreKeys.forEach((key, index) => { translations[locale][key] = additionalStoreTranslations[locale][index]; });
+  });
 
   function getBrowserLang() {
     const lang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();

@@ -35,111 +35,100 @@
           </select>
         </label>
       </div>
+      <form id="shipping-country-form" class="country-control">
+        <label for="shipping-country" data-i18n="store_country">Shipping country (ISO code)</label>
+        <input id="shipping-country" maxlength="2" pattern="[A-Za-z]{2}" required autocomplete="country">
+        <button type="submit" data-i18n="store_apply">Apply</button>
+      </form>
+      <p id="sort-notice" class="store-status" hidden></p>
       <div id="product-grid" class="product-grid">
         <p class="store-status" data-i18n="shop_loading">Loading products...</p>
       </div>
     </section>
   </main>
 
+  <script src="/scripts/storefront.js"></script>
   <script>
-    const API_URL = ['localhost', '127.0.0.1'].includes(window.location.hostname)
-      ? 'http://localhost:8081'
-      : 'https://api.unicornextermination.info';
     let products = [];
+    let requestId = 0;
     const ui = (key) => window.i18n ? window.i18n.t(key) : key;
-
-    function updateCartCount() {
-      const cart = JSON.parse(localStorage.getItem('shopping_cart') || '[]');
-      document.getElementById('cart-count').textContent = cart.reduce((total, item) => total + item.quantity, 0);
-    }
-
-    function escapeHtml(value) {
-      return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
+    const escapeHtml = storefront.escapeHtml;
 
     function renderProducts() {
-      const sort = document.getElementById('sort-products').value;
+      const sortSelect = document.getElementById('sort-products');
+      const mixedCurrencies = new Set(products.filter(storefront.hasPrice).map(product => product.currency)).size > 1;
+      const sort = mixedCurrencies ? 'featured' : sortSelect.value;
+      const notice = document.getElementById('sort-notice');
+      notice.hidden = !mixedCurrencies;
+      notice.textContent = mixedCurrencies ? ui('store_mixed_currencies') : '';
       const sorted = [...products].sort((a, b) => {
-        if (sort === 'price-asc') return Number(a.price) - Number(b.price);
-        if (sort === 'price-desc') return Number(b.price) - Number(a.price);
+        if (sort !== 'featured') {
+          if (!storefront.hasPrice(a)) return storefront.hasPrice(b) ? 1 : 0;
+          if (!storefront.hasPrice(b)) return -1;
+          if (a.currency !== b.currency) return a.currency.localeCompare(b.currency);
+          return (sort === 'price-asc' ? 1 : -1) * (a.amount_minor - b.amount_minor);
+        }
         return Number(a.featured_order || 0) - Number(b.featured_order || 0);
       });
       document.getElementById('product-grid').innerHTML = sorted.map(product => `
         <article class="product-card">
           <a href="/product.html?id=${encodeURIComponent(product.id)}" class="product-image-link">
-            <img src="${escapeHtml(product.image_url || '/images/websiteimage.png')}" alt="${escapeHtml(product.name)}" class="product-image">
+            <img src="${escapeHtml(storefront.image(product))}" alt="${escapeHtml(product.name || ui('store_product_unavailable'))}" class="product-image">
+            ${!product.image_url && !(product.images && product.images.length) ? `<span class="product-label">${ui('store_image_unavailable')}</span>` : ''}
             ${product.is_new ? `<span class="product-label">${ui('shop_new')}</span>` : ''}
           </a>
           <div class="product-card-body">
             <div>
-              <h3>${escapeHtml(product.name)}</h3>
-              <p class="product-description">${escapeHtml(product.description || '')}</p>
+              <h3>${escapeHtml(product.name || ui('store_product_unavailable'))}</h3>
+              <p class="product-description">${escapeHtml(product.description || ui('store_description_unavailable'))}</p>
             </div>
             <div class="product-card-footer">
-              <strong data-price="${Number(product.price)}">${window.currency ? window.currency.formatPrice(Number(product.price)) : '$' + Number(product.price).toFixed(2)}</strong>
-              <button class="text-button" onclick="addToCart('${escapeHtml(product.id)}')">${ui('shop_add_to_cart')} <span aria-hidden="true">→</span></button>
+              <strong>${escapeHtml(storefront.price(product))}</strong>
+              <button class="text-button" onclick="addToCart(${products.indexOf(product)})" ${!storefront.hasPrice(product) || !product.name || !(product.stock_quantity > 0) ? 'disabled' : ''}>${ui('shop_add_to_cart')} <span aria-hidden="true">→</span></button>
             </div>
           </div>
         </article>
       `).join('');
 
-      const sortSelect = document.getElementById('sort-products');
       if (sortSelect) {
         sortSelect.innerHTML = `
           <option value="featured">${ui('sort_featured')}</option>
-          <option value="price-asc">${ui('sort_price_asc')}</option>
-          <option value="price-desc">${ui('sort_price_desc')}</option>
+          <option value="price-asc" ${mixedCurrencies ? 'disabled' : ''}>${ui('sort_price_asc')}</option>
+          <option value="price-desc" ${mixedCurrencies ? 'disabled' : ''}>${ui('sort_price_desc')}</option>
         `;
         sortSelect.value = sort;
       }
     }
 
     async function loadProducts() {
+      const currentRequest = ++requestId;
+      products = [];
+      document.getElementById('product-grid').innerHTML = `<p class="store-status">${ui('shop_loading')}</p>`;
       try {
-        const token = localStorage.getItem('auth_token');
-        const fetchOptions = token ? { headers: { Authorization: 'Bearer ' + token } } : {};
-        const response = await fetch(`${API_URL}/store/products`, fetchOptions);
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || ui('err_load_products'));
-        products = data.products || [];
+        const result = await storefront.fetchProducts();
+        if (currentRequest !== requestId) return;
+        products = result;
         renderProducts();
       } catch (error) {
+        if (currentRequest !== requestId) return;
         document.getElementById('product-grid').innerHTML = `<p class="store-status error">${escapeHtml(error.message)}</p>`;
       }
     }
 
-    function addToCart(productId) {
-      const product = products.find(item => String(item.id) === String(productId));
-      if (!product) return;
-      const cart = JSON.parse(localStorage.getItem('shopping_cart') || '[]');
-      const existing = cart.find(item => String(item.product_id) === String(product.id));
-      if (existing) existing.quantity += 1;
-      else cart.push({ product_id: product.id, name: product.name, price: Number(product.price), image_url: product.image_url || '/images/websiteimage.png', quantity: 1 });
-      localStorage.setItem('shopping_cart', JSON.stringify(cart));
-      updateCartCount();
-      location.href = '/cart.html';
+    function addToCart(index) {
+      const product = products[index];
+      if (!product || !product.name || !storefront.hasPrice(product) || !(product.stock_quantity > 0)) return;
+      storefront.addToCart(product, 1);
     }
 
     window.__i18nOnLanguageChange = function() {
-      const sortSelect = document.getElementById('sort-products');
-      if (sortSelect) {
-        sortSelect.innerHTML = `
-          <option value="featured">${ui('sort_featured')}</option>
-          <option value="price-asc">${ui('sort_price_asc')}</option>
-          <option value="price-desc">${ui('sort_price_desc')}</option>
-        `;
-      }
-      renderProducts();
-      updateCartCount();
-    };
-
-    window.__currencyOnChange = function() {
-      renderProducts();
+      storefront.updateCartCount();
+      loadProducts();
     };
 
     document.getElementById('sort-products').addEventListener('change', renderProducts);
-    updateCartCount();
-    loadProducts();
+    storefront.initCountry(loadProducts);
+    storefront.updateCartCount();
   </script>
   <script src="/scripts/theme.js"></script>
   <script src="/scripts/currency.js"></script>

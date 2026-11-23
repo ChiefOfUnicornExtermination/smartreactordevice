@@ -262,6 +262,21 @@ body {
 .header-select { background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-color); }
 .header-btn, .header-welcome { color: var(--text-primary); }
 
+/* Sign-in page */
+.auth-container p { color: var(--text-secondary); }
+.auth-box { background: var(--card-bg); border-color: var(--border-color); }
+.auth-tabs { border-color: var(--border-color); }
+.auth-tabs button { color: var(--text-secondary); }
+.auth-tabs button.active { color: var(--text-primary); border-bottom-color: var(--text-primary); }
+.auth-form-group label { color: var(--text-primary); }
+.auth-form-group input { background: var(--input-bg); border-color: var(--input-border); color: var(--text-primary); }
+.auth-button { background: var(--text-primary); color: var(--bg-primary); }
+.auth-button:hover { background: #fff; }
+.auth-button.secondary { background: var(--bg-tertiary); color: var(--text-primary); border: 1px solid var(--border-muted); }
+.auth-button.secondary:hover { background: var(--border-muted); }
+.auth-alert.error { background: var(--error-bg); color: var(--error-text); }
+.auth-alert.success { background: var(--success-bg); color: var(--success-text); }
+
 /* Shared store buttons */
 .store-button { color: var(--text-primary); border-color: var(--text-primary); }
 .store-button.dark { background: var(--text-primary); color: var(--bg-primary); }

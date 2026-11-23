@@ -11,26 +11,53 @@
   <script src="/scripts/site-header.js"></script>
   <main class="store-section narrow-section">
     <div class="section-heading"><div><p class="eyebrow" data-i18n="cart_your_order">Your order</p><h1 data-i18n="shop_cart_title">Shopping cart</h1></div><a href="/shop.html" class="back-link" data-i18n="shop_continue">Continue shopping →</a></div>
+    <form id="shipping-country-form" class="country-control">
+      <label for="shipping-country" data-i18n="store_country">Shipping country (ISO code)</label>
+      <input id="shipping-country" maxlength="2" pattern="[A-Za-z]{2}" required autocomplete="country">
+      <button type="submit" data-i18n="store_apply">Apply</button>
+    </form>
     <div id="cart-content"></div>
   </main>
+  <script src="/scripts/storefront.js"></script>
   <script>
-    const API_URL = ['localhost', '127.0.0.1'].includes(window.location.hostname)
-      ? 'http://localhost:8081'
-      : 'https://api.unicornextermination.info';
-    const esc = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const esc = storefront.escapeHtml;
     const ui = (key) => window.i18n ? window.i18n.t(key) : key;
+    let products = [];
+    let requestId = 0;
     function renderCart() {
-      const cart = JSON.parse(localStorage.getItem('shopping_cart') || '[]');
-      document.getElementById('cart-count').textContent = cart.reduce((total, item) => total + item.quantity, 0);
+      const cart = storefront.cart();
+      storefront.updateCartCount();
       if (!cart.length) { document.getElementById('cart-content').innerHTML = '<div class="empty-store"><h2>' + ui('cart_empty_title') + '</h2><p>' + ui('cart_empty_text') + '</p><a class="store-button dark" href="/shop.html">' + ui('cart_shop_products') + '</a></div>'; return; }
-      const subtotal = cart.reduce((total, item) => total + item.price * item.quantity, 0);
-      document.getElementById('cart-content').innerHTML = `<div class="cart-layout"><div class="cart-items">${cart.map((item, index) => `<article class="cart-item"><img src="${esc(item.image_url || '/images/websiteimage.png')}" alt="${esc(item.name)}"><div class="cart-item-copy"><h2>${esc(item.name)}</h2><p>${window.currency ? window.currency.formatPrice(item.price) : '$' + item.price.toFixed(2)}</p><label>${ui('shop_quantity')} <input type="number" min="1" value="${item.quantity}" onchange="changeQuantity(${index}, this.value)"></label></div><strong>${window.currency ? window.currency.formatPrice(item.price * item.quantity) : '$' + (item.price * item.quantity).toFixed(2)}</strong><button class="remove-button" onclick="removeItem(${index})">${ui('cart_remove')}</button></article>`).join('')}</div><aside class="order-summary"><h2>${ui('cart_order_summary')}</h2><div><span>${ui('cart_subtotal')}</span><strong>${window.currency ? window.currency.formatPrice(subtotal) : '$' + subtotal.toFixed(2)}</strong></div><div><span>${ui('cart_shipping')}</span><span>${ui('cart_shipping_calc')}</span></div><div class="summary-total"><span>${ui('cart_total')}</span><strong>${window.currency ? window.currency.formatPrice(subtotal) : '$' + subtotal.toFixed(2)}</strong></div><a class="store-button dark full-width" href="/checkout.html">${ui('cart_checkout')}</a></aside></div>`;
+      const entries = cart.map(item => ({ item, product: products.find(product => String(product.id) === String(item.product_id)) }));
+      const currency = entries[0].product && entries[0].product.currency;
+      const canSum = entries.every(({ product }) => product && storefront.hasPrice(product) && product.currency === currency);
+      const subtotal = canSum ? entries.reduce((sum, { item, product }) => sum + product.amount_minor * item.quantity, 0) : null;
+      document.getElementById('cart-content').innerHTML = `<div class="cart-layout"><div class="cart-items">${entries.map(({ item, product }, index) => {
+        const name = product && product.name || ui('store_product_unavailable');
+        const itemPrice = product ? storefront.price(product) : ui('store_price_unavailable');
+        const linePrice = product && storefront.hasPrice(product) ? storefront.formatMoney(product.amount_minor * item.quantity, product.currency) : ui('store_price_unavailable');
+        return `<article class="cart-item"><img src="${esc(product ? storefront.image(product) : '/images/websiteimage.png')}" alt="${esc(name)}"><div class="cart-item-copy"><h2>${esc(name)}</h2><p>${esc(itemPrice)}</p><label>${ui('shop_quantity')} <input type="number" min="1" value="${item.quantity}" onchange="changeQuantity(${index}, this.value)"></label></div><strong>${esc(linePrice)}</strong><button class="remove-button" onclick="removeItem(${index})">${ui('cart_remove')}</button></article>`;
+      }).join('')}</div><aside class="order-summary"><h2>${ui('cart_order_summary')}</h2><div><span>${ui('cart_subtotal')}</span><strong>${esc(subtotal !== null && Number.isSafeInteger(subtotal) ? storefront.formatMoney(subtotal, currency) : ui('store_subtotal_unavailable'))}</strong></div><p class="store-status">${ui('store_checkout_unavailable')}</p></aside></div>`;
     }
-    function changeQuantity(index, value) { const cart = JSON.parse(localStorage.getItem('shopping_cart') || '[]'); cart[index].quantity = Math.max(1, Number(value) || 1); localStorage.setItem('shopping_cart', JSON.stringify(cart)); renderCart(); }
-    function removeItem(index) { const cart = JSON.parse(localStorage.getItem('shopping_cart') || '[]'); cart.splice(index, 1); localStorage.setItem('shopping_cart', JSON.stringify(cart)); renderCart(); }
-    window.__i18nOnLanguageChange = renderCart;
-    window.__currencyOnChange = renderCart;
-    renderCart();
+    async function loadCart() {
+      const currentRequest = ++requestId;
+      products = [];
+      if (!storefront.cart().length) { renderCart(); return; }
+      document.getElementById('cart-content').innerHTML = `<p class="store-status">${ui('shop_loading')}</p>`;
+      try {
+        const result = await storefront.fetchProducts();
+        if (currentRequest !== requestId) return;
+        products = result;
+        renderCart();
+      } catch (error) {
+        if (currentRequest === requestId) document.getElementById('cart-content').innerHTML = `<p class="store-status error">${esc(error.message)}</p><button type="button" class="store-button" onclick="loadCart()">${ui('store_retry')}</button>`;
+      }
+    }
+    function changeQuantity(index, value) { const cart = storefront.cart(); const quantity = Number(value); cart[index].quantity = Number.isSafeInteger(quantity) && quantity > 0 ? quantity : 1; localStorage.setItem('shopping_cart', JSON.stringify(cart)); renderCart(); }
+    function removeItem(index) { const cart = storefront.cart(); cart.splice(index, 1); localStorage.setItem('shopping_cart', JSON.stringify(cart)); renderCart(); }
+    window.__i18nOnLanguageChange = loadCart;
+    storefront.initCountry(loadCart);
+    storefront.updateCartCount();
   </script>
   <script src="/scripts/theme.js"></script>
   <script src="/scripts/currency.js"></script>
