@@ -128,8 +128,8 @@ body {
   color: var(--badge-offline-text);
 }
 
-.shop-hero {
-  background: var(--header-bg);
+.shop-hero-copy {
+  background-color: #8a87817d;
 }
 
 .shop-hero-copy > p:not(.eyebrow) {

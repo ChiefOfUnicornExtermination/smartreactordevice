@@ -128,8 +128,8 @@ body {
   color: var(--badge-offline-text);
 }
 
-.shop-hero {
-  background: var(--header-bg);
+.shop-hero-copy {
+  background-color: #312e27c4;
 }
 
 .shop-hero-copy > p:not(.eyebrow) {
@@ -276,6 +276,10 @@ body {
 .auth-button.secondary:hover { background: var(--border-muted); }
 .auth-alert.error { background: var(--error-bg); color: var(--error-text); }
 .auth-alert.success { background: var(--success-bg); color: var(--success-text); }
+body.login-page { background-image: url(/images/login_night.png) !important; }
+
+/* Shop */
+.shop-hero { background-image: url(/images/shop_night.png) !important; }
 
 /* Shared store buttons */
 .store-button { color: var(--text-primary); border-color: var(--text-primary); }
@@ -283,7 +287,7 @@ body {
 .store-button.light { background: var(--bg-tertiary); color: var(--text-primary); border-color: var(--border-muted); }
 
 /* About page */
-.about-hero, .contact-hero { background: var(--header-bg); }
+.about-hero { background-image: url(/images/about_night.png) !important;}
 .about-hero h1, .contact-hero h1, .about-section h2, .about-card h3,
 .contact-form-section h2, .contact-info h3, .contact-form-group label, .contact-info-item p { color: var(--text-primary); }
 .about-hero p, .contact-hero p, .about-section p, .about-card p { color: var(--text-secondary); }
@@ -297,7 +301,7 @@ body {
 .contact-submit:hover { background: #fff; }
 .contact-status.success { background: var(--success-bg); color: var(--success-text); }
 .contact-status.error { background: var(--error-bg); color: var(--error-text); }
-
+.contact-hero { background-image: url(/images/contact_night.png) !important; }
 /* My Devices page */
 .devices-container > p, .device-form-box p, .empty-devices { color: var(--text-secondary); }
 .devices-section-title, .device-item h3, .device-control-title, .devices-container h1, .device-form-box h3 { color: var(--text-primary); }

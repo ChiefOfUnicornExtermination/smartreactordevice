@@ -2,7 +2,7 @@
   const apiUrl = ['localhost', '127.0.0.1'].includes(location.hostname)
     ? 'http://localhost:8081'
     : 'https://api.unicornextermination.info';
-  const placeholder = '/images/websiteimage.png';
+  const placeholder = '/images/shop.png';
 
   function escapeHtml(value) {
     return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -83,5 +83,5 @@
     document.getElementById('cart-count').textContent = cart().reduce((total, item) => total + item.quantity, 0);
   }
 
-  window.storefront = { escapeHtml, initCountry, fetchProducts, hasPrice, formatMoney, price, image, cart, addToCart, updateCartCount };
+  window.storefront = { apiUrl, escapeHtml, initCountry, fetchProducts, hasPrice, formatMoney, price, image, cart, addToCart, updateCartCount };
 })();

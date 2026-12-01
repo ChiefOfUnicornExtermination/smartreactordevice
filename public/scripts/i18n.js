@@ -321,8 +321,8 @@
       about_card3_title: 'つながる',
       about_card3_text: '視聴者も配信者も、一緒にコンテンツを作っているような一体感を味わえます。',
       about_chief_title: 'ユニコーン駆除課 主任について',
-      about_chief_p1: '2021年にニコニコ生放送で配信を開始しました。主に日本人向けであるプラットホームのニコ生において、アメリカ在住者として何ができるのか、またオワコン化と言われ続けるコンテンツのニコ生をどう生かしていけばよいのかを考え続け、アメリカでの日常生活を日本の皆さんにご紹介するような配信を続けています。',
-      about_chief_p2: 'このスマートデバイス連携機能は視聴者とクリエイターの距離が近い、視聴者もコンテンツの作成の一部であるという意識の強いニコ生の強みをいかに生かしこれからのコンテンツとして生かしていけるのか、私なりに考えた末の提案となります。',
+      about_chief_p1: '2021年にニコニコ生放送で配信を開始しました。主に日本人向けであるプラットホームのニコ生において、アメリカ在住者として何ができるのか、またオワコン化と言われ続けるコンテンツのニコ生をどう生かしていけばよいのかを考え、アメリカでの日常生活を日本の皆さんにご紹介するような配信をしています。',
+      about_chief_p2: 'このスマートデバイス連携機能は視聴者とクリエイターの距離が近い、視聴者もコンテンツの作成の一部であるという意識の強いニコ生の強みをいかに生かしこれからのコンテンツとして価値を生み出していけるのか、私なりに考えた末の提案となります。',
 
       contact_title: 'お問い合わせ',
       contact_intro: '製品について、サービスについてなど、\r\n お気軽にご連絡ください。',
@@ -1415,6 +1415,32 @@
       status_registered: '✅ 기기를 등록했습니다: {id}'
     }
   };
+
+  const shippingTranslations = {
+    en: ['Get shipping options', 'Address line 2 (optional)', 'State / province / region', 'Shipping options', 'Select a shipping option', 'Getting shipping options…', 'Please sign in to get shipping options.', 'Your cart is empty.', 'Shipping options are unavailable for this address.', 'Please check your shipping address.', 'Shipping service is unavailable. Please try again.', 'The shipping quote expired. Please request a new one.', 'Shipping options cleared because your cart or address changed.', 'Shipping quote expires at {time}.', 'Please check: {fields}.'],
+    ja: ['配送方法を確認', '住所2（任意）', '都道府県・地域', '配送方法', '配送方法を選択', '配送方法を取得中…', '配送方法を確認するにはサインインしてください。', 'カートは空です。', 'この住所への配送方法はありません。', '配送先住所を確認してください。', '配送サービスを利用できません。もう一度お試しください。', '配送見積もりの有効期限が切れました。もう一度取得してください。', 'カートまたは住所が変更されたため、配送方法をクリアしました。', '配送見積もりの有効期限: {time}', '次の項目を確認してください: {fields}'],
+    es: ['Consultar opciones de envío', 'Dirección, línea 2 (opcional)', 'Estado / provincia / región', 'Opciones de envío', 'Selecciona una opción de envío', 'Obteniendo opciones de envío…', 'Inicia sesión para consultar las opciones de envío.', 'Tu carrito está vacío.', 'No hay opciones de envío para esta dirección.', 'Comprueba la dirección de envío.', 'El servicio de envío no está disponible. Inténtalo de nuevo.', 'La cotización de envío ha caducado. Solicita otra.', 'Las opciones de envío se borraron porque cambió el carrito o la dirección.', 'La cotización de envío caduca a las {time}.', 'Comprueba: {fields}.'],
+    fr: ['Voir les options de livraison', 'Adresse ligne 2 (facultatif)', 'État / province / région', 'Options de livraison', 'Choisissez une option de livraison', 'Recherche des options de livraison…', 'Connectez-vous pour voir les options de livraison.', 'Votre panier est vide.', 'Aucune livraison disponible pour cette adresse.', 'Vérifiez votre adresse de livraison.', 'Le service de livraison est indisponible. Réessayez.', 'Le devis de livraison a expiré. Demandez-en un nouveau.', 'Les options de livraison ont été effacées après modification du panier ou de l’adresse.', 'Le devis de livraison expire à {time}.', 'Vérifiez : {fields}.'],
+    de: ['Versandoptionen anzeigen', 'Adresszeile 2 (optional)', 'Bundesland / Provinz / Region', 'Versandoptionen', 'Versandoption auswählen', 'Versandoptionen werden abgerufen…', 'Bitte anmelden, um Versandoptionen abzurufen.', 'Ihr Warenkorb ist leer.', 'Für diese Adresse ist kein Versand verfügbar.', 'Bitte überprüfen Sie Ihre Lieferadresse.', 'Der Versanddienst ist nicht verfügbar. Bitte erneut versuchen.', 'Das Versandangebot ist abgelaufen. Bitte erneut anfordern.', 'Versandoptionen wurden wegen einer Änderung von Warenkorb oder Adresse gelöscht.', 'Das Versandangebot läuft um {time} ab.', 'Bitte prüfen: {fields}.'],
+    'zh-TW': ['取得配送選項', '地址第二行（選填）', '州／省／地區', '配送選項', '選擇配送方式', '正在取得配送選項…', '請登入以取得配送選項。', '購物車是空的。', '此地址沒有可用的配送選項。', '請檢查配送地址。', '配送服務暫時無法使用，請重試。', '配送報價已過期，請重新取得。', '購物車或地址已變更，配送選項已清除。', '配送報價將於 {time} 到期。', '請檢查：{fields}。'],
+    ko: ['배송 옵션 확인', '주소 2 (선택)', '시 / 도 / 지역', '배송 옵션', '배송 옵션 선택', '배송 옵션을 불러오는 중…', '배송 옵션을 확인하려면 로그인하세요.', '장바구니가 비어 있습니다.', '이 주소로 배송할 수 없습니다.', '배송 주소를 확인해 주세요.', '배송 서비스를 사용할 수 없습니다. 다시 시도해 주세요.', '배송 견적이 만료되었습니다. 다시 요청해 주세요.', '장바구니 또는 주소가 변경되어 배송 옵션이 삭제되었습니다.', '배송 견적 만료 시간: {time}', '다음을 확인하세요: {fields}.']
+  };
+  const shippingKeys = ['shipping_get_options', 'shipping_address_line2', 'shipping_region', 'shipping_options', 'shipping_select', 'shipping_loading', 'shipping_signin', 'shipping_empty_cart', 'shipping_no_options', 'shipping_invalid_address', 'shipping_error', 'shipping_expired', 'shipping_changed', 'shipping_expires_at', 'shipping_invalid_fields'];
+  Object.keys(shippingTranslations).forEach(locale => {
+    shippingKeys.forEach((key, index) => { translations[locale][key] = shippingTranslations[locale][index]; });
+  });
+  const shippingSelectionNotes = {
+    en: 'Your selection is not saved; checkout is not yet available.',
+    ja: '選択内容は保存されません。チェックアウトはまだ利用できません。',
+    es: 'La selección no se guarda; el pago aún no está disponible.',
+    fr: 'Votre sélection n’est pas enregistrée ; le paiement n’est pas encore disponible.',
+    de: 'Ihre Auswahl wird nicht gespeichert; der Checkout ist noch nicht verfügbar.',
+    'zh-TW': '您的選擇不會儲存；結帳功能尚未開放。',
+    ko: '선택 항목은 저장되지 않으며 결제는 아직 사용할 수 없습니다.'
+  };
+  Object.keys(shippingSelectionNotes).forEach(locale => {
+    translations[locale].shipping_selection_note = shippingSelectionNotes[locale];
+  });
 
   const storeTranslations = {
     en: ['Shipping country (ISO code)', 'Apply', 'Enter a two-letter country code.', 'Price unavailable', 'Product unavailable', 'Checkout is currently unavailable.', 'Product image', 'Subtotal unavailable'],

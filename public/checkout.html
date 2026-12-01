@@ -11,9 +11,37 @@
   <script src="/scripts/site-header.js"></script>
   <main class="store-section narrow-section">
     <h1 data-i18n="checkout_title">Complete your order</h1>
-    <p class="store-status" data-i18n="store_checkout_unavailable">Checkout is currently unavailable.</p>
     <a class="back-link" href="/cart.html" data-i18n="shop_cart_title">Shopping cart</a>
+    <div class="checkout-layout">
+      <form id="shipping-form" class="checkout-form">
+        <h2 data-i18n="checkout_contact_title">Contact and shipping</h2>
+        <div class="form-grid">
+          <label class="wide"><span data-i18n="checkout_full_name">Full name</span><input name="name" autocomplete="shipping name" required></label>
+          <label class="wide"><span data-i18n="checkout_address">Address</span><input name="address_line1" autocomplete="shipping address-line1" required></label>
+          <label class="wide"><span data-i18n="shipping_address_line2">Address line 2 (optional)</span><input name="address_line2" autocomplete="shipping address-line2"></label>
+          <label><span data-i18n="checkout_city">City</span><input name="city" autocomplete="shipping address-level2" required></label>
+          <label><span data-i18n="shipping_region">State / province / region</span><input name="region" autocomplete="shipping address-level1"></label>
+          <label><span data-i18n="checkout_postal">Postal code</span><input name="postal_code" autocomplete="shipping postal-code"></label>
+          <label><span data-i18n="store_country">Shipping country (ISO code)</span><input name="country" autocomplete="shipping country" maxlength="2" pattern="[A-Za-z]{2}" required></label>
+        </div>
+        <button class="store-button dark full-width" type="submit" data-i18n="shipping_get_options">Get shipping options</button>
+        <p id="shipping-status" class="store-status" role="status" aria-live="polite"></p>
+        <a id="shipping-signin" class="back-link" href="/index.html" data-i18n="sign_in_btn" hidden>Sign In</a>
+      </form>
+      <aside class="order-summary">
+        <h2 data-i18n="shipping_options">Shipping options</h2>
+        <div id="shipping-subtotal" hidden></div>
+        <fieldset id="shipping-options" hidden>
+          <legend data-i18n="shipping_select">Select a shipping option</legend>
+          <div id="shipping-options-list"></div>
+          <p class="form-note" data-i18n="shipping_selection_note">Your selection is not saved; checkout is not yet available.</p>
+        </fieldset>
+        <p class="store-status" data-i18n="store_checkout_unavailable">Checkout is currently unavailable.</p>
+      </aside>
+    </div>
   </main>
+  <script src="/scripts/storefront.js"></script>
+  <script src="/scripts/shipping.js"></script>
   <script src="/scripts/theme.js"></script>
   <script src="/scripts/currency.js"></script>
   <script src="/scripts/i18n.js"></script>

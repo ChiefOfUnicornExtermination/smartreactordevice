@@ -3,7 +3,8 @@
 This guide separates the **current API** from a **proposed shipping/checkout
 contract**. The shipping endpoints and payloads below are a design for future
 implementation, not a working API or a guarantee of final business rules.
-The current checkout is disabled.
+Payment and order placement remain disabled. The frontend can request and
+display shipping quotes once the API described below is implemented.
 
 ## Product browsing: available now
 
@@ -68,17 +69,23 @@ product subtotal only; shipping, tax and total are null, with
 
 **Current payment status:** authenticated `POST /store/payment-intent` and
 `POST /store/orders` return 503. Do not start a payment or display a final
-shipping fee or total yet.
+payable total yet.
 
-## Shipping and checkout: proposed, not implemented
+## Shipping quotes: frontend implemented, backend needed
 
-The following is a suggested frontend/backend contract so implementation can
-start once shipping, taxes, supported countries and carrier rules are agreed.
-All endpoints below require authentication. Amounts are integer minor units
-in the returned currency. Examples use EUR; rates and delivery times are
-illustrative, not promises.
+The checkout page requests a quote from the API, displays its subtotal and
+shipping options, and allows a local selection. It does **not** submit the
+selection, create a payment, or place an order. The quote and selection stay
+in page memory and are cleared on address/cart changes or expiry. Payment
+remains unavailable. The endpoint below is the contract the frontend uses;
+it is not implemented by this web server.
 
-### 1. Send address and get shipping choices
+The API must require `Authorization: Bearer <auth_token>` and allow this
+frontend's origin and authorization/content-type headers through CORS.
+Amounts are non-negative, safe integer minor units in the returned ISO 4217
+currency. The server owns pricing and must not trust a client-supplied fee.
+
+### Request a shipping quote
 
 When the shopper has entered the cart and delivery address, request shipping
 options. No frontend-calculated price or fee is sent. The address and cart
@@ -101,7 +108,12 @@ are used for both regional pricing and shipping.
 }
 ```
 
-Proposed response:
+`address_line2`, `region`, and `postal_code` may be null; the backend must
+validate requirements for the destination and carrier. The country is an
+uppercase ISO 3166-1 alpha-2 code. Validate the cart, address, stock, price,
+and shipping eligibility before returning rates.
+
+Response `200`:
 
 ```json
 {
@@ -121,19 +133,48 @@ Proposed response:
 }
 ```
 
-Display each returned shipping fee after this response, in its returned
-currency, and let the shopper select an option. No fee should be displayed as
-final before a successful response. If no option is available, show that
-delivery is unavailable and prevent checkout. Address validation errors
-should identify fields to correct; carrier/service failures should be
-distinguished from an unsupported address and allow retry. If product prices
-resolve to mixed currencies, the backend must reject the quote rather than
-silently convert them.
+`shipping_quote_id` and each option's `id` and `label` are nonempty strings;
+option IDs must be unique. `expires_at` is an ISO 8601 timestamp with timezone.
+Delivery estimates are optional and are not currently displayed. An empty
+`shipping_options` array indicates that delivery is unavailable. Only return
+actual rates in the same currency as the subtotal; reject mixed currencies
+rather than silently converting. Do not expose an estimated fee as a final
+payable total.
 
-If the cart, quantity, or any address field changes, discard the shipping
-quote and selected option, then request new options. Do the same if the quote
-expires. Language changes alone need not invalidate prices, but refresh any
-labels if the eventual implementation localizes them.
+Return JSON errors with a `code` field:
+
+- `401` for missing, expired, or invalid authentication.
+- `400` or `422`, `{"code":"invalid_address","fields":["postal_code"]}`
+  for address validation. `fields` is optional and may contain `name`,
+  `address_line1`, `address_line2`, `city`, `region`, `postal_code`, or
+  `country`.
+- `422`, `{"code":"shipping_unavailable"}` for an unsupported address or
+  route; alternatively return a successful quote with an empty options array.
+- `409` for an invalid cart, unavailable stock, or mixed currencies; `503`
+  for provider or configuration errors. Both currently show a generic retry
+  message. Do not return a fabricated price on failure.
+
+Configure origins by destination: US for US, Canada and Mexico; Japan for
+Japan; China for other destinations. Use the actual configured warehouse
+address, available inventory, package weight/dimensions, carrier account and
+customs information when calculating the quote. Verify each origin/destination
+route with EasyPost and the chosen carrier; coverage is not guaranteed by this
+mapping. For SF Express, EasyPost documents a default $0.01 rate until a
+carrier rate card is configured: do not present that placeholder as a real
+rate. See [EasyPost's SF Express guide](https://docs.easypost.com/carriers/sf-express-guide).
+Keep provider credentials on the API server, and protect customer addresses
+and provider responses in logs. Confirm carrier requirements for additional
+contact information (such as phone number) before enabling real shipments;
+the current form does not collect it.
+
+The frontend discards the quote when the address or cart changes, or when
+it expires. The shopper must explicitly request another quote. Language
+changes do not request translated carrier labels.
+
+## Checkout: proposed, not implemented
+
+The following endpoints remain a proposal for a later payment integration.
+Selecting an option in the current UI does not call them.
 
 ### 2. Select an option and show the final total
 
@@ -158,8 +199,8 @@ Proposed response:
 ```
 
 Only after this response should the UI show the full payable total, including
-the shipping and applicable tax returned by the server. Tax treatment and the
-shipping provider are still to be decided; the example is illustrative.
+the shipping and applicable tax returned by the server. Tax treatment is still
+to be decided; the example is illustrative.
 Requote when the address, cart or selection changes, or the quote expires.
 The backend must reject expired or changed quotes rather than charge a
 different amount without the shopper's review.
