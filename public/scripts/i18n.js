@@ -246,7 +246,7 @@
 
       shop_eyebrow: 'ユニコーン駆除機材',
       shop_hero_title: 'ライブ配信を盛り上げるスマートデバイス。',
-      shop_hero_text: 'あなたのライブ配信をもっと元気にする、信頼性の高いスマートデバイスとアクセサリーをご覧ください。',
+      shop_hero_text: 'あなたのライブ配信をもっとライブにする、スマートデバイスの力で配信者とリスナーの距離をもっと近くに。',
       shop_cta: 'ガジェットを見る',
       shop_hero_alt: 'Smart Device 製品コレクション',
       shop_section_title: 'おすすめ商品',

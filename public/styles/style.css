@@ -195,7 +195,7 @@ body {
 .cart-link { align-items: center; gap: 2px; }
 .cart-icon { display: inline-block; width: 2rem; height: 2rem; background-color: currentColor; -webkit-mask: url('/images/cart.svg') center / contain no-repeat; mask: url('/images/cart.svg') center / contain no-repeat; }
 #cart-count { font-size: 13px; font-weight: 600; }
-.shop-hero { min-height: 510px; display: grid; grid-template-columns: .9fr 1.1fr; background: #ebe8e2; background-image: url(/images/shop.png); background-position-y: bottom;}
+.shop-hero { min-height: 510px; display: grid; grid-template-columns: .9fr 1.1fr; background: #ebe8e2; background-image: url(/images/shop.png); background-position-y: bottom; background-position-x: right; }
 .shop-hero-copy { padding: 100px 7vw; align-self: center; }
 .eyebrow { text-transform: uppercase; color: #8d7964; font-size: 12px; font-weight: 700; letter-spacing: .1em; margin-bottom: 20px; }
 .shop-hero h1, .product-detail h1, .success-page h1 { max-width: 620px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(42px, 5vw, 72px); font-weight: 400; line-height: 1.06; margin-bottom: 24px; }
@@ -239,7 +239,7 @@ body {
 .detail-description { max-width: 470px; color: #596164; line-height: 1.7; margin-bottom: 18px; }
 .stock-message { font-size: 14px; margin-bottom: 22px; }
 .quantity-control { display: flex; align-items: center; gap: 15px; margin-bottom: 22px; font-size: 14px; }
-.quantity-control input, .cart-item input { width: 70px; padding: 9px; border: 1px solid #aeb4b3; background: #fff; }
+.quantity-control input, .cart-item input { width: 70px; padding-left: 0.5rem; border: 1px solid #aeb4b3; background: #fff; line-height: 2rem; border-radius: 4px; }
 .cart-layout, .checkout-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 50px; align-items: start; }
 .cart-item { display: grid; grid-template-columns: 110px 1fr auto; gap: 20px; align-items: center; padding: 18px 0; border-bottom: 1px solid #dfe1df; }
 .cart-item img { width: 110px; height: 110px; object-fit: cover; }
