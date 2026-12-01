@@ -1,4 +1,5 @@
 // Theme management system - handles Light/Dark mode
+// Now works with server-side theme injection for zero-flash experience
 (function() {
   const THEMES = {
     light: {
@@ -30,6 +31,10 @@
     if (!THEMES[theme]) return false;
 
     localStorage.setItem('preferred_theme', theme);
+    
+    // Set cookie for server-side persistence on next request
+    document.cookie = `preferred_theme=${theme}; path=/; max-age=${365*24*60*60}; samesite=lax`;
+    
     applyTheme(theme);
     
     if (window.__themeOnChange) {
@@ -42,18 +47,22 @@
   function applyTheme(theme = getCurrentTheme()) {
     if (!THEMES[theme]) theme = 'light';
 
-    // Remove existing theme stylesheet
+    // Check if theme stylesheet already exists (from server-side injection)
     const existingThemeLink = document.getElementById('theme-stylesheet');
     if (existingThemeLink) {
-      existingThemeLink.remove();
+      // Update existing link's href if theme changed
+      const targetHref = THEMES[theme].cssFile;
+      if (!existingThemeLink.href.endsWith(THEMES[theme].cssFile.split('/').pop())) {
+        existingThemeLink.href = targetHref;
+      }
+    } else {
+      // Create and inject new theme stylesheet (fallback if inline script didn't run)
+      const link = document.createElement('link');
+      link.id = 'theme-stylesheet';
+      link.rel = 'stylesheet';
+      link.href = THEMES[theme].cssFile;
+      document.head.appendChild(link);
     }
-
-    // Create and inject new theme stylesheet
-    const link = document.createElement('link');
-    link.id = 'theme-stylesheet';
-    link.rel = 'stylesheet';
-    link.href = THEMES[theme].cssFile;
-    document.head.appendChild(link);
 
     // Update HTML attribute for semantic purposes
     document.documentElement.setAttribute('data-theme', theme);
@@ -70,7 +79,7 @@
       });
     }
 
-    // Apply theme immediately
+    // Apply theme (stylesheet likely already injected by server)
     applyTheme(theme);
 
     // Listen for system theme changes
