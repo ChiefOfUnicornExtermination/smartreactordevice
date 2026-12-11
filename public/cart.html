@@ -18,6 +18,7 @@
     </form>
     <div id="cart-content"></div>
   </main>
+  <script src="/config.js"></script>
   <script src="/scripts/storefront.js"></script>
   <script>
     const esc = storefront.escapeHtml;
@@ -37,7 +38,7 @@
         const itemPrice = product ? storefront.price(product) : ui('store_price_unavailable');
         const linePrice = product && storefront.hasPrice(product) ? storefront.formatMoney(product.amount_minor * item.quantity, product.currency) : ui('store_price_unavailable');
         return `<article class="cart-item"><img src="${esc(product ? storefront.image(product) : '/images/shop.png')}" alt="${esc(name)}"><div class="cart-item-copy"><h2>${esc(name)}</h2><p>${esc(itemPrice)}</p><label>${ui('shop_quantity')} <input type="number" min="1" value="${item.quantity}" onchange="changeQuantity(${index}, this.value)"></label></div><strong>${esc(linePrice)}</strong><button class="remove-button" onclick="removeItem(${index})">${ui('cart_remove')}</button></article>`;
-      }).join('')}</div><aside class="order-summary"><h2>${ui('cart_order_summary')}</h2><div><span>${ui('cart_subtotal')}</span><strong>${esc(subtotal !== null && Number.isSafeInteger(subtotal) ? storefront.formatMoney(subtotal, currency) : ui('store_subtotal_unavailable'))}</strong></div><a class="store-button full-width" href="/checkout.html">${ui('shipping_get_options')}</a><p class="store-status">${ui('store_checkout_unavailable')}</p></aside></div>`;
+      }).join('')}</div><aside class="order-summary"><h2>${ui('cart_order_summary')}</h2><div><span>${ui('cart_subtotal')}</span><strong>${esc(subtotal !== null && Number.isSafeInteger(subtotal) ? storefront.formatMoney(subtotal, currency) : ui('store_subtotal_unavailable'))}</strong></div><a class="store-button full-width" href="/checkout.html">${ui('cart_checkout')}</a></aside></div>`;
     }
     async function loadCart() {
       const currentRequest = ++requestId;

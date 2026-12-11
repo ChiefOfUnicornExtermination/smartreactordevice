@@ -34,12 +34,19 @@
         <fieldset id="shipping-options" hidden>
           <legend data-i18n="shipping_select">Select a shipping option</legend>
           <div id="shipping-options-list"></div>
-          <p class="form-note" data-i18n="shipping_selection_note">Your selection is not saved; checkout is not yet available.</p>
         </fieldset>
-        <p class="store-status" data-i18n="store_checkout_unavailable">Checkout is currently unavailable.</p>
+        <section id="checkout-totals" class="checkout-totals" hidden></section>
+        <p id="checkout-status" class="store-status" role="status" aria-live="polite"></p>
+        <a id="checkout-link" class="back-link" href="/index.html" hidden></a>
+        <button id="payment-start" class="store-button dark full-width" type="button" data-i18n="checkout_continue_payment" hidden>Continue to payment</button>
+        <div id="payment-section" hidden>
+          <div id="payment-element"></div>
+          <button id="pay-button" class="store-button dark full-width" type="button" data-i18n="checkout_pay_now">Pay now</button>
+        </div>
       </aside>
     </div>
   </main>
+  <script src="/config.js"></script>
   <script src="/scripts/storefront.js"></script>
   <script src="/scripts/shipping.js"></script>
   <script src="/scripts/theme.js"></script>

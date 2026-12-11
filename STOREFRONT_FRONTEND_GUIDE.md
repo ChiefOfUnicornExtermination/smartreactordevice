@@ -1,10 +1,19 @@
 # Storefront frontend integration
 
-This guide separates the **current API** from a **proposed shipping/checkout
-contract**. The shipping endpoints and payloads below are a design for future
-implementation, not a working API or a guarantee of final business rules.
-Payment and order placement remain disabled. The frontend can request and
-display shipping quotes once the API described below is implemented.
+This guide separates the **current API** from the **checkout contract** the
+frontend now implements. The checkout page runs the full flow (shipping quote,
+select option, payment, order) against the endpoints below; they must be
+implemented by the API. Stripe payments need `STRIPE_PUBLISHABLE_KEY` (see
+"Configuration").
+
+## Configuration
+
+The web server exposes `/config.js`, which defines
+`window.STOREFRONT_CONFIG = { stripePublishableKey }` from the
+`STRIPE_PUBLISHABLE_KEY` environment variable (a `pk_...` publishable key,
+never a secret key). `storefront.js` exposes it as `storefront.stripeKey`.
+If unset, checkout shows a "payments are not configured" message at the
+payment step. The API base URL is still chosen in `storefront.js` by hostname.
 
 ## Product browsing: available now
 
@@ -67,17 +76,16 @@ product subtotal only; shipping, tax and total are null, with
 `checkout_available: false`. It does not reserve price or stock. See
 `API_ENDPOINTS.md` for its current request and response.
 
-**Current payment status:** authenticated `POST /store/payment-intent` and
-`POST /store/orders` return 503. Do not start a payment or display a final
-payable total yet.
+**Payment status:** the frontend calls `POST /store/payment-intent` and
+`POST /store/orders` as described under "Checkout" below.
 
-## Shipping quotes: frontend implemented, backend needed
+## Shipping quotes
 
 The checkout page requests a quote from the API, displays its subtotal and
-shipping options, and allows a local selection. It does **not** submit the
-selection, create a payment, or place an order. The quote and selection stay
-in page memory and are cleared on address/cart changes or expiry. Payment
-remains unavailable. The endpoint below is the contract the frontend uses;
+shipping options. Choosing an option calls the select endpoint (below), shows
+the server's final totals and enables payment. The quote and selection stay
+in page memory and are cleared on address/cart changes or expiry.
+The endpoint below is the contract the frontend uses;
 it is not implemented by this web server.
 
 The API must require `Authorization: Bearer <auth_token>` and allow this
@@ -171,10 +179,14 @@ The frontend discards the quote when the address or cart changes, or when
 it expires. The shopper must explicitly request another quote. Language
 changes do not request translated carrier labels.
 
-## Checkout: proposed, not implemented
+## Checkout
 
-The following endpoints remain a proposal for a later payment integration.
-Selecting an option in the current UI does not call them.
+The frontend uses the following endpoints (error handling: HTTP 401 asks the
+shopper to sign in; error `code` containing `expired`/`changed`/`stale`
+(or HTTP 410) discards the quote and asks to re-quote; `code` containing
+`stock` shows an out-of-stock message; otherwise a generic error is shown).
+Selecting an option calls the first endpoint below. Orders are created with
+`customer.email` from `localStorage.user_email` when present.
 
 ### 2. Select an option and show the final total
 

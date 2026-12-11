@@ -261,6 +261,11 @@ body {
 .form-grid label.wide { grid-column: 1 / -1; }
 .form-grid input, .form-grid select { padding: 12px; border: 1px solid #aeb4b3; background: #fff; font: inherit; }
 .form-note { color: #697072; font-size: 12px; line-height: 1.5; }
+.checkout-totals { margin: 14px 0; }
+.checkout-totals > div { display: flex; justify-content: space-between; gap: 15px; padding: 6px 0; font-size: 14px; }
+.checkout-totals > .total { margin-top: 6px; padding-top: 12px; border-top: 1px solid rgba(128, 128, 128, .4); font-size: 16px; }
+#payment-element { margin: 16px 0; }
+#payment-start, #pay-button { margin-top: 12px; }
 #shipping-options { border: 0; padding: 0; margin: 15px 0 0; }
 #shipping-options[hidden], #shipping-subtotal[hidden], #shipping-signin[hidden] { display: none; }
 #shipping-options legend { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
