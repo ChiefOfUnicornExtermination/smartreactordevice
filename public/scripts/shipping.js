@@ -36,7 +36,29 @@
   let elements = null;
   let paidIntent = null;
   let paying = false;
+  let starting = false;
+  let paymentMounted = false;
+  let paymentComplete = false;
   let stripeLoading = null;
+  const stepItems = Array.from(document.querySelectorAll('#checkout-steps li'));
+  const stepHint = document.getElementById('checkout-step-hint');
+
+  // Keeps both buttons, the step list and the hint in sync with checkout state.
+  function updateUi() {
+    const step = !checkout ? 0 : (paymentMounted || paidIntent ? 2 : 1);
+    payStart.disabled = !checkout || starting || paymentMounted || !!paidIntent;
+    payButton.disabled = paying || !(paidIntent || (paymentMounted && paymentComplete));
+    stepItems.forEach((item, index) => {
+      item.classList.toggle('active', index === step);
+      item.classList.toggle('done', index < step);
+      if (index === step) item.setAttribute('aria-current', 'step'); else item.removeAttribute('aria-current');
+    });
+    if (!window.i18n || !stepHint) return;
+    const key = !checkout ? 'checkout_hint_select_shipping'
+      : (!paymentMounted && !paidIntent ? 'checkout_hint_continue'
+        : (paidIntent || paymentComplete ? 'checkout_hint_ready' : 'checkout_hint_complete_form'));
+    stepHint.textContent = window.i18n.t(key);
+  }
 
   function showCheckoutMessage(key, params, error, link, text) {
     cmessage = key || text ? { key, params, error, link, text } : null;
@@ -68,14 +90,14 @@
     elements = null;
     paidIntent = null;
     paying = false;
+    starting = false;
+    paymentMounted = false;
+    paymentComplete = false;
     totals.hidden = true;
     totals.replaceChildren();
-    payStart.hidden = true;
-    payStart.disabled = false;
-    paySection.hidden = true;
-    payButton.disabled = false;
     document.getElementById('payment-element').replaceChildren();
     showCheckoutMessage(null);
+    updateUi();
   }
 
   function renderTotals() {
@@ -164,7 +186,7 @@
       if (!validCheckout(data)) throw new Error('Invalid checkout quote response');
       checkout = data;
       renderTotals();
-      payStart.hidden = false;
+      updateUi();
       showCheckoutMessage('checkout_expires_at', { expiresAt: checkout.expires_at }, false);
       scheduleCheckoutExpiry();
     } catch (error) {
@@ -194,7 +216,8 @@
     }
     const currentSeq = selectSeq;
     const quoteId = checkout.checkout_quote_id;
-    payStart.disabled = true;
+    starting = true;
+    updateUi();
     showCheckoutMessage('checkout_loading_payment', null, false);
     try {
       idempotencyKey = idempotencyKey || crypto.randomUUID();
@@ -204,7 +227,8 @@
       ]);
       if (currentSeq !== selectSeq) return;
       if (!response.ok) {
-        payStart.disabled = false;
+        starting = false;
+        updateUi();
         handleApiError(response, data, 'checkout_payment_error');
         return;
       }
@@ -219,14 +243,18 @@
       stripe = window.Stripe(storefront.stripeKey);
       const dark = document.documentElement.getAttribute('data-theme') === 'dark';
       elements = stripe.elements({ clientSecret: data.clientSecret, appearance: { theme: dark ? 'night' : 'stripe' } });
-      elements.create('payment').mount('#payment-element');
+      const paymentElement = elements.create('payment');
+      if (paymentElement.on) paymentElement.on('change', event => { paymentComplete = !!event.complete; updateUi(); });
+      paymentElement.mount('#payment-element');
       checkout.payment_intent_id = data.intentId;
-      payStart.hidden = true;
-      paySection.hidden = false;
+      starting = false;
+      paymentMounted = true;
+      updateUi();
       showCheckoutMessage('checkout_enter_payment', null, false);
     } catch (error) {
       if (currentSeq === selectSeq) {
-        payStart.disabled = false;
+        starting = false;
+        updateUi();
         showCheckoutMessage('checkout_payment_error', null, true);
       }
     }
@@ -235,7 +263,7 @@
   async function pay() {
     if (paying || !checkout || !stripe) return;
     paying = true;
-    payButton.disabled = true;
+    updateUi();
     clearTimeout(checkoutTimer);
     const currentSeq = selectSeq;
     try {
@@ -276,12 +304,13 @@
       showCheckoutMessage(paidIntent ? 'checkout_order_failed' : 'checkout_payment_error', null, true);
     } finally {
       paying = false;
-      payButton.disabled = false;
+      updateUi();
     }
   }
 
   payStart.addEventListener('click', startPayment);
   payButton.addEventListener('click', pay);
+  updateUi();
 
   form.elements.country.value = /^[A-Z]{2}$/.test(localStorage.getItem('shipping_country') || '')
     ? localStorage.getItem('shipping_country') : 'US';
@@ -467,6 +496,7 @@
   window.__i18nOnLanguageChange = () => {
     renderMessage();
     renderCheckoutMessage();
+    updateUi();
     renderTotals();
     renderQuote();
   };

@@ -1471,6 +1471,20 @@
     checkoutKeys.forEach((key, index) => { translations[locale][key] = checkoutTranslations[locale][index]; });
   });
 
+  const stepTranslations = {
+    en: ['1. Choose shipping', '2. Payment details', '3. Pay', 'Select a shipping option first.', 'Next: press Continue to payment to enter your card details.', 'Complete your payment details to enable Pay now.', 'Ready: press Pay now to place your order.'],
+    ja: ['1. 配送方法を選択', '2. お支払い情報', '3. 支払い', 'まず配送方法を選択してください。', '次へ：「お支払いに進む」を押してカード情報を入力します。', 'お支払い情報を入力すると「今すぐ支払う」が押せます。', '準備完了：「今すぐ支払う」を押して注文を確定します。'],
+    es: ['1. Elegir envío', '2. Datos de pago', '3. Pagar', 'Primero selecciona una opción de envío.', 'Siguiente: pulsa Continuar al pago para introducir los datos de tu tarjeta.', 'Completa los datos de pago para activar Pagar ahora.', 'Listo: pulsa Pagar ahora para realizar tu pedido.'],
+    fr: ['1. Choisir la livraison', '2. Informations de paiement', '3. Payer', 'Choisissez d’abord une option de livraison.', 'Ensuite : cliquez sur Continuer vers le paiement pour saisir votre carte.', 'Renseignez vos informations de paiement pour activer Payer maintenant.', 'Prêt : cliquez sur Payer maintenant pour passer votre commande.'],
+    de: ['1. Versand wählen', '2. Zahlungsdaten', '3. Bezahlen', 'Wähle zuerst eine Versandoption.', 'Weiter: Klicke auf Weiter zur Zahlung, um deine Kartendaten einzugeben.', 'Vervollständige deine Zahlungsdaten, um Jetzt bezahlen zu aktivieren.', 'Bereit: Klicke auf Jetzt bezahlen, um die Bestellung abzuschließen.'],
+    'zh-TW': ['1. 選擇配送', '2. 付款資料', '3. 付款', '請先選擇配送選項。', '下一步：按「繼續付款」輸入卡片資料。', '請完成付款資料以啟用「立即付款」。', '準備就緒：按「立即付款」送出訂單。'],
+    ko: ['1. 배송 선택', '2. 결제 정보', '3. 결제', '먼저 배송 옵션을 선택하세요.', '다음: "결제 계속"을 눌러 카드 정보를 입력하세요.', '결제 정보를 모두 입력하면 "지금 결제"를 사용할 수 있습니다.', '준비 완료: "지금 결제"를 눌러 주문하세요.']
+  };
+  const stepKeys = ['checkout_step_shipping', 'checkout_step_details', 'checkout_step_pay', 'checkout_hint_select_shipping', 'checkout_hint_continue', 'checkout_hint_complete_form', 'checkout_hint_ready'];
+  Object.keys(stepTranslations).forEach(locale => {
+    stepKeys.forEach((key, index) => { translations[locale][key] = stepTranslations[locale][index]; });
+  });
+
   function getBrowserLang() {
     const lang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
     if (lang.startsWith('zh')) return 'zh-TW';

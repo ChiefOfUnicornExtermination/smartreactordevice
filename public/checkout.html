@@ -30,6 +30,11 @@
       </form>
       <aside class="order-summary">
         <h2 data-i18n="shipping_options">Shipping options</h2>
+        <ol id="checkout-steps" class="checkout-steps">
+          <li data-i18n="checkout_step_shipping">1. Choose shipping</li>
+          <li data-i18n="checkout_step_details">2. Payment details</li>
+          <li data-i18n="checkout_step_pay">3. Pay</li>
+        </ol>
         <div id="shipping-subtotal" hidden></div>
         <fieldset id="shipping-options" hidden>
           <legend data-i18n="shipping_select">Select a shipping option</legend>
@@ -38,11 +43,12 @@
         <section id="checkout-totals" class="checkout-totals" hidden></section>
         <p id="checkout-status" class="store-status" role="status" aria-live="polite"></p>
         <a id="checkout-link" class="back-link" href="/index.html" hidden></a>
-        <button id="payment-start" class="store-button dark full-width" type="button" data-i18n="checkout_continue_payment" hidden>Continue to payment</button>
-        <div id="payment-section" hidden>
+        <button id="payment-start" class="store-button dark full-width" type="button" data-i18n="checkout_continue_payment" disabled>Continue to payment</button>
+        <div id="payment-section">
           <div id="payment-element"></div>
-          <button id="pay-button" class="store-button dark full-width" type="button" data-i18n="checkout_pay_now">Pay now</button>
+          <button id="pay-button" class="store-button dark full-width" type="button" data-i18n="checkout_pay_now" disabled>Pay now</button>
         </div>
+        <p id="checkout-step-hint" class="form-note" aria-live="polite"></p>
       </aside>
     </div>
   </main>

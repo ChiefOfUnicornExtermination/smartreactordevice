@@ -264,8 +264,15 @@ body {
 .checkout-totals { margin: 14px 0; }
 .checkout-totals > div { display: flex; justify-content: space-between; gap: 15px; padding: 6px 0; font-size: 14px; }
 .checkout-totals > .total { margin-top: 6px; padding-top: 12px; border-top: 1px solid rgba(128, 128, 128, .4); font-size: 16px; }
+#payment-section { display: block !important; padding: 0 !important; }
 #payment-element { margin: 16px 0; }
 #payment-start, #pay-button { margin-top: 12px; }
+#payment-start:disabled, #pay-button:disabled { opacity: .4; cursor: not-allowed; filter: grayscale(1); }
+.checkout-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 14px; padding: 0; font-size: 12px; opacity: .6; }
+.checkout-steps li.done { opacity: .7; }
+.checkout-steps li.done::after { content: " \2713"; }
+.checkout-steps li.active { font-weight: 700; opacity: 1; border-bottom: 2px solid currentColor; }
+#checkout-step-hint { margin-top: 8px; }
 #shipping-options { border: 0; padding: 0; margin: 15px 0 0; }
 #shipping-options[hidden], #shipping-subtotal[hidden], #shipping-signin[hidden] { display: none; }
 #shipping-options legend { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
