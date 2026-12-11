@@ -43,6 +43,13 @@ function injectThemeScript(html, theme) {
   return html.replace(/<\/head>/, inlineScript + '</head>');
 }
 
+// Runtime storefront configuration (publishable key only; never put secrets here)
+app.get('/config.js', (req, res) => {
+  const config = { stripePublishableKey: process.env.STRIPE_PUBLISHABLE_KEY || '' };
+  res.type('application/javascript').set('Cache-Control', 'no-store');
+  res.send('window.STOREFRONT_CONFIG = ' + JSON.stringify(config).replace(/</g, '\\u003c') + ';');
+});
+
 // HTML routes with theme injection (must come BEFORE static middleware)
 const htmlFiles = ['index.html', 'shop.html', 'product.html', 'cart.html', 'checkout.html', 'devices.html', 'purchase-success.html', 'about.html', 'contact.html'];
 

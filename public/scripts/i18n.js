@@ -1429,29 +1429,17 @@
   Object.keys(shippingTranslations).forEach(locale => {
     shippingKeys.forEach((key, index) => { translations[locale][key] = shippingTranslations[locale][index]; });
   });
-  const shippingSelectionNotes = {
-    en: 'Your selection is not saved; checkout is not yet available.',
-    ja: '選択内容は保存されません。お支払い手続きはまだ利用できません。',
-    es: 'La selección no se guarda; el pago aún no está disponible.',
-    fr: 'Votre sélection n’est pas enregistrée ; le paiement n’est pas encore disponible.',
-    de: 'Deine Auswahl wird nicht gespeichert; der Checkout ist noch nicht verfügbar.',
-    'zh-TW': '您的選擇不會儲存；結帳功能尚未開放。',
-    ko: '선택 항목은 저장되지 않으며 결제는 아직 사용할 수 없습니다.'
-  };
-  Object.keys(shippingSelectionNotes).forEach(locale => {
-    translations[locale].shipping_selection_note = shippingSelectionNotes[locale];
-  });
 
   const storeTranslations = {
-    en: ['Shipping country (ISO code)', 'Apply', 'Enter a two-letter country code.', 'Price unavailable', 'Product unavailable', 'Checkout is currently unavailable.', 'Product image', 'Subtotal unavailable'],
-    ja: ['配送先の国（ISOコード）', '適用', '2文字の国コードを入力してください。', '価格を取得できません', '商品を表示できません', '現在、お支払い手続きはご利用いただけません。', '商品画像', '小計を取得できません'],
-    es: ['País de envío (código ISO)', 'Aplicar', 'Introduce un código de país de dos letras.', 'Precio no disponible', 'Producto no disponible', 'El pago no está disponible actualmente.', 'Imagen del producto', 'Subtotal no disponible'],
-    fr: ['Pays de livraison (code ISO)', 'Appliquer', 'Saisissez un code pays à deux lettres.', 'Prix indisponible', 'Produit indisponible', 'Le paiement est actuellement indisponible.', 'Image du produit', 'Sous-total indisponible'],
-    de: ['Lieferland (ISO-Code)', 'Anwenden', 'Gib einen zweistelligen Ländercode ein.', 'Preis nicht verfügbar', 'Produkt nicht verfügbar', 'Der Checkout ist derzeit nicht verfügbar.', 'Produktbild', 'Zwischensumme nicht verfügbar'],
-    'zh-TW': ['配送國家（ISO 代碼）', '套用', '請輸入兩位國家代碼。', '價格無法取得', '商品無法取得', '目前無法結帳。', '商品圖片', '小計無法取得'],
-    ko: ['배송 국가 (ISO 코드)', '적용', '두 글자의 국가 코드를 입력하세요.', '가격 정보 없음', '상품 정보 없음', '현재 결제할 수 없습니다.', '상품 이미지', '소계 정보 없음']
+    en: ['Shipping country (ISO code)', 'Apply', 'Enter a two-letter country code.', 'Price unavailable', 'Product unavailable', 'Product image', 'Subtotal unavailable'],
+    ja: ['配送先の国（ISOコード）', '適用', '2文字の国コードを入力してください。', '価格を取得できません', '商品を表示できません', '商品画像', '小計を取得できません'],
+    es: ['País de envío (código ISO)', 'Aplicar', 'Introduce un código de país de dos letras.', 'Precio no disponible', 'Producto no disponible', 'Imagen del producto', 'Subtotal no disponible'],
+    fr: ['Pays de livraison (code ISO)', 'Appliquer', 'Saisissez un code pays à deux lettres.', 'Prix indisponible', 'Produit indisponible', 'Image du produit', 'Sous-total indisponible'],
+    de: ['Lieferland (ISO-Code)', 'Anwenden', 'Gib einen zweistelligen Ländercode ein.', 'Preis nicht verfügbar', 'Produkt nicht verfügbar', 'Produktbild', 'Zwischensumme nicht verfügbar'],
+    'zh-TW': ['配送國家（ISO 代碼）', '套用', '請輸入兩位國家代碼。', '價格無法取得', '商品無法取得', '商品圖片', '小計無法取得'],
+    ko: ['배송 국가 (ISO 코드)', '적용', '두 글자의 국가 코드를 입력하세요.', '가격 정보 없음', '상품 정보 없음', '상품 이미지', '소계 정보 없음']
   };
-  const storeKeys = ['store_country', 'store_apply', 'store_country_invalid', 'store_price_unavailable', 'store_product_unavailable', 'store_checkout_unavailable', 'store_product_image', 'store_subtotal_unavailable'];
+  const storeKeys = ['store_country', 'store_apply', 'store_country_invalid', 'store_price_unavailable', 'store_product_unavailable', 'store_product_image', 'store_subtotal_unavailable'];
   Object.keys(storeTranslations).forEach(locale => {
     storeKeys.forEach((key, index) => { translations[locale][key] = storeTranslations[locale][index]; });
   });
@@ -1467,6 +1455,20 @@
   const additionalStoreKeys = ['store_description_unavailable', 'store_image_unavailable', 'store_mixed_currencies', 'store_retry'];
   Object.keys(additionalStoreTranslations).forEach(locale => {
     additionalStoreKeys.forEach((key, index) => { translations[locale][key] = additionalStoreTranslations[locale][index]; });
+  });
+
+  const checkoutTranslations = {
+    en: ['Proceed to checkout', 'Continue to payment', 'Pay now', 'Shipping', 'Tax', 'Total', 'This checkout quote expired. Please request new shipping options.', 'Prices or availability changed. Please request new shipping options and review your order.', 'Some items are out of stock. Please update your cart.', 'Calculating your total…', 'Total confirmed until {time}.', 'We could not calculate your total. Please try again.', 'Payments are not configured. Please try again later.', 'Preparing payment…', 'We could not start the payment. Please try again.', 'Enter your payment details.', 'Processing payment…', 'Payment failed. Please check your details and try again.', 'Confirming your order…', 'Your payment was received but you are signed out. Sign in and press Pay now to confirm your order; you will not be charged again.', 'Your payment was received but the order is not confirmed yet. Press Pay now to try again; you will not be charged again.'],
+    ja: ['レジに進む', 'お支払いに進む', '今すぐ支払う', '送料', '税', '合計', 'チェックアウトの見積もりの有効期限が切れました。配送方法を再度取得してください。', '価格または在庫が変更されました。配送方法を再度取得し、注文内容をご確認ください。', '在庫切れの商品があります。カートを更新してください。', '合計を計算中…', '合計金額は {time} まで有効です。', '合計を計算できませんでした。もう一度お試しください。', '決済が設定されていません。しばらくしてからもう一度お試しください。', '決済を準備中…', '決済を開始できませんでした。もう一度お試しください。', 'お支払い情報を入力してください。', '決済を処理中…', '決済に失敗しました。内容を確認してもう一度お試しください。', '注文を確認中…', 'お支払いは受け付けましたが、サインアウトされています。サインインして「今すぐ支払う」を押すと注文が確定します。再請求はされません。', 'お支払いは受け付けましたが、注文はまだ確定していません。「今すぐ支払う」を押して再試行してください。再請求はされません。'],
+    es: ['Ir al pago', 'Continuar al pago', 'Pagar ahora', 'Envío', 'Impuestos', 'Total', 'La cotización ha caducado. Solicita nuevas opciones de envío.', 'Los precios o la disponibilidad han cambiado. Solicita nuevas opciones de envío y revisa tu pedido.', 'Algunos artículos están agotados. Actualiza tu carrito.', 'Calculando el total…', 'Total confirmado hasta las {time}.', 'No pudimos calcular el total. Inténtalo de nuevo.', 'Los pagos no están configurados. Inténtalo más tarde.', 'Preparando el pago…', 'No pudimos iniciar el pago. Inténtalo de nuevo.', 'Introduce los datos de pago.', 'Procesando el pago…', 'El pago falló. Revisa los datos e inténtalo de nuevo.', 'Confirmando tu pedido…', 'Recibimos tu pago, pero la sesión se cerró. Inicia sesión y pulsa Pagar ahora para confirmar el pedido; no se te cobrará de nuevo.', 'Recibimos tu pago, pero el pedido aún no está confirmado. Pulsa Pagar ahora para reintentar; no se te cobrará de nuevo.'],
+    fr: ['Passer à la caisse', 'Continuer vers le paiement', 'Payer maintenant', 'Livraison', 'Taxes', 'Total', 'Ce devis a expiré. Demandez de nouvelles options de livraison.', 'Les prix ou la disponibilité ont changé. Demandez de nouvelles options de livraison et vérifiez votre commande.', 'Certains articles sont en rupture de stock. Mettez à jour votre panier.', 'Calcul du total…', 'Total confirmé jusqu’à {time}.', 'Impossible de calculer le total. Réessayez.', 'Les paiements ne sont pas configurés. Réessayez plus tard.', 'Préparation du paiement…', 'Impossible de démarrer le paiement. Réessayez.', 'Saisissez vos informations de paiement.', 'Traitement du paiement…', 'Le paiement a échoué. Vérifiez vos informations et réessayez.', 'Confirmation de votre commande…', 'Votre paiement a été reçu mais vous êtes déconnecté. Connectez-vous et cliquez sur Payer maintenant pour confirmer la commande ; vous ne serez pas débité à nouveau.', 'Votre paiement a été reçu mais la commande n’est pas encore confirmée. Cliquez sur Payer maintenant pour réessayer ; vous ne serez pas débité à nouveau.'],
+    de: ['Zur Kasse', 'Weiter zur Zahlung', 'Jetzt bezahlen', 'Versand', 'Steuern', 'Gesamt', 'Dieses Angebot ist abgelaufen. Bitte neue Versandoptionen anfordern.', 'Preise oder Verfügbarkeit haben sich geändert. Bitte neue Versandoptionen anfordern und die Bestellung prüfen.', 'Einige Artikel sind nicht auf Lager. Bitte aktualisiere deinen Warenkorb.', 'Gesamtbetrag wird berechnet…', 'Gesamtbetrag bestätigt bis {time}.', 'Der Gesamtbetrag konnte nicht berechnet werden. Bitte erneut versuchen.', 'Zahlungen sind nicht konfiguriert. Bitte später erneut versuchen.', 'Zahlung wird vorbereitet…', 'Die Zahlung konnte nicht gestartet werden. Bitte erneut versuchen.', 'Gib deine Zahlungsdaten ein.', 'Zahlung wird verarbeitet…', 'Zahlung fehlgeschlagen. Bitte Angaben prüfen und erneut versuchen.', 'Bestellung wird bestätigt…', 'Deine Zahlung ist eingegangen, du bist jedoch abgemeldet. Melde dich an und klicke auf Jetzt bezahlen, um die Bestellung zu bestätigen; es wird nicht erneut abgebucht.', 'Deine Zahlung ist eingegangen, die Bestellung ist aber noch nicht bestätigt. Klicke auf Jetzt bezahlen, um es erneut zu versuchen; es wird nicht erneut abgebucht.'],
+    'zh-TW': ['前往結帳', '繼續付款', '立即付款', '運費', '稅金', '總計', '結帳報價已過期，請重新取得配送選項。', '價格或庫存已變更，請重新取得配送選項並確認訂單。', '部分商品已售完，請更新購物車。', '正在計算總計…', '總計有效至 {time}。', '無法計算總計，請重試。', '尚未設定付款功能，請稍後再試。', '正在準備付款…', '無法開始付款，請重試。', '請輸入付款資料。', '正在處理付款…', '付款失敗，請檢查資料後重試。', '正在確認訂單…', '已收到您的付款，但您已登出。請登入並按「立即付款」確認訂單，不會重複扣款。', '已收到您的付款，但訂單尚未確認。請按「立即付款」重試，不會重複扣款。'],
+    ko: ['결제하러 가기', '결제 계속', '지금 결제', '배송비', '세금', '합계', '결제 견적이 만료되었습니다. 배송 옵션을 다시 요청해 주세요.', '가격 또는 재고가 변경되었습니다. 배송 옵션을 다시 요청하고 주문을 확인해 주세요.', '품절된 상품이 있습니다. 장바구니를 업데이트해 주세요.', '합계를 계산하는 중…', '합계는 {time}까지 유효합니다.', '합계를 계산하지 못했습니다. 다시 시도해 주세요.', '결제가 설정되어 있지 않습니다. 나중에 다시 시도해 주세요.', '결제를 준비하는 중…', '결제를 시작하지 못했습니다. 다시 시도해 주세요.', '결제 정보를 입력하세요.', '결제 처리 중…', '결제에 실패했습니다. 정보를 확인하고 다시 시도해 주세요.', '주문을 확인하는 중…', '결제는 접수되었지만 로그아웃되었습니다. 로그인 후 "지금 결제"를 눌러 주문을 확정하세요. 다시 청구되지 않습니다.', '결제는 접수되었지만 주문이 아직 확정되지 않았습니다. "지금 결제"를 눌러 다시 시도하세요. 다시 청구되지 않습니다.']
+  };
+  const checkoutKeys = ['cart_checkout', 'checkout_continue_payment', 'checkout_pay_now', 'checkout_shipping', 'checkout_tax', 'checkout_total', 'checkout_quote_expired', 'checkout_quote_changed', 'checkout_out_of_stock', 'checkout_loading_total', 'checkout_expires_at', 'checkout_select_error', 'checkout_payments_unconfigured', 'checkout_loading_payment', 'checkout_payment_error', 'checkout_enter_payment', 'checkout_processing', 'checkout_payment_failed', 'checkout_confirming_order', 'checkout_order_signin', 'checkout_order_failed'];
+  Object.keys(checkoutTranslations).forEach(locale => {
+    checkoutKeys.forEach((key, index) => { translations[locale][key] = checkoutTranslations[locale][index]; });
   });
 
   function getBrowserLang() {
