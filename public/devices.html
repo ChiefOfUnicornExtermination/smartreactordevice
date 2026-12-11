@@ -118,6 +118,42 @@
         list.innerHTML = '<div class="empty-devices"><p>' + ui('device_none_title') + '</p><p>' + ui('device_none_text') + '</p></div>';
         return;
       }
+      // Keep in-progress user input across polling re-renders
+      const edited = {};
+      list.querySelectorAll('input[id]').forEach(el => {
+        if (el.value !== el.defaultValue) edited[el.id] = el.value;
+      });
+      list.querySelectorAll('select[id]').forEach(el => {
+        const def = Array.from(el.options).find(o => o.defaultSelected);
+        if (def && el.value !== def.value) edited[el.id] = el.value;
+      });
+      const msgs = {};
+      list.querySelectorAll('.device-status-msg[id]').forEach(el => { msgs[el.id] = [el.textContent, el.className]; });
+      const active = document.activeElement;
+      const focus = active && list.contains(active) && active.id
+        ? { id: active.id, s: active.selectionStart, e: active.selectionEnd } : null;
+      renderDeviceCards(list, devices);
+      Object.entries(edited).forEach(([id, v]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.value = v;
+        const label = document.getElementById(id.replace('wave-speed-', 'wave-speed-value-').replace('wave-brightness-', 'wave-brightness-value-'));
+        if (label && label !== el && /^wave-(speed|brightness)-/.test(id)) label.textContent = v;
+      });
+      Object.entries(msgs).forEach(([id, [text, cls]]) => {
+        const el = document.getElementById(id);
+        if (el) { el.textContent = text; el.className = cls; }
+      });
+      if (focus) {
+        const el = document.getElementById(focus.id);
+        if (el) {
+          el.focus();
+          try { if (focus.s != null) el.setSelectionRange(focus.s, focus.e); } catch (_) {}
+        }
+      }
+    }
+
+    function renderDeviceCards(list, devices) {
       list.innerHTML = devices.map(d => `
         <div class="device-item" id="dc-${d.id}">
           <div class="device-item-header">
