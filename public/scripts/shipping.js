@@ -47,7 +47,8 @@
   function updateUi() {
     const step = !checkout ? 0 : (paymentMounted || paidIntent ? 2 : 1);
     payStart.disabled = !checkout || starting || paymentMounted || !!paidIntent;
-    payButton.disabled = paying || !(paidIntent || (paymentMounted && paymentComplete));
+    payButton.hidden = !(paying || paidIntent || (paymentMounted && paymentComplete));
+    payButton.disabled = paying;
     stepItems.forEach((item, index) => {
       item.classList.toggle('active', index === step);
       item.classList.toggle('done', index < step);
